@@ -1,20 +1,17 @@
 ---
-import Analytics from "../components/Analytics.astro";
-// src/pages/index.astro
+// src/pages/index.astro — ported from genai/src/routes/index.tsx
+import Layout from "../layouts/Layout.astro";
+import IndexView from "../components/views/index.tsx";
 const site = "https://toppet.lol";
-const title = "toppet.lol";
-const description = "<fill in: 1-2 sentence value prop for SEO description>";
-// Canonical MUST match the served URL incl. trailing slash (trailingSlash:
-// 'always' in astro.config.mjs). For a sub-page, derive it the same way:
-//   const canonical = `${site}/<route>/`;   // e.g. `${site}/about/`
-// A no-slash canonical 308-redirects and breaks indexing (CHECK_161).
+const title = "TopPet.lol — Think your pet is the cutest in the world? Prove it.";
+const description = "Enter your pet, rally your friends and climb the world's cutest pet leaderboard.";
+const ogTitle = "TopPet.lol — Prove your pet is the cutest";
+const ogDescription = "Enter your pet, rally your friends and climb the leaderboard.";
+// Canonical MUST match the served URL incl. trailing slash (CHECK_161).
 const canonical = `${site}/`;
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+<Layout>
+  <Fragment slot="seo">
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -22,18 +19,16 @@ const canonical = `${site}/`;
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="toppet.lol" />
 
     <!-- Twitter card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
 
-    <!-- JSON-LD structured data: Organization + WebSite (static; domain
-         is known at scaffold time. Update description by hand if needed.) -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -54,16 +49,6 @@ const canonical = `${site}/`;
   ]
 }
     </script>
-    <Analytics />
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>Scaffolded via <code>portfolio new bootstrap</code>.</p>
-    </main>
-    <footer>
-      <p>toppet.lol</p>
-      <p><a href="mailto:hello@toppet.lol">hello@toppet.lol</a></p>
-    </footer>
-  </body>
-</html>
+  </Fragment>
+  <IndexView client:load />
+</Layout>

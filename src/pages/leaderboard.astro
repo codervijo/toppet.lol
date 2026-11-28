@@ -1,0 +1,8 @@
+---
+// Ported from genai/src/routes/leaderboard.tsx
+import Layout from "../layouts/Layout.astro";
+import View from "../components/views/leaderboard.tsx";
+---
+<Layout title="Leaderboard — TopPet.lol" description="Live popularity and bidding rankings for the cutest pets on earth." ogTitle="TopPet.lol Leaderboard" ogDescription="Live popularity and bidding rankings.">
+  <View client:load />
+</Layout>

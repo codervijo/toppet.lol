@@ -1,0 +1,8 @@
+---
+// Ported from genai/src/routes/register.tsx
+import Layout from "../layouts/Layout.astro";
+import View from "../components/views/register.tsx";
+---
+<Layout title="Enter your pet — TopPet.lol" description="Enter your pet in 30 seconds and start collecting votes." ogTitle="Enter your pet on TopPet.lol" ogDescription="Enter in 30 seconds and start collecting votes.">
+  <View client:load />
+</Layout>

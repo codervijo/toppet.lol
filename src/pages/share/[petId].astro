@@ -1,0 +1,14 @@
+---
+// Ported from genai/src/routes/share.$petId.tsx
+import Layout from "../../layouts/Layout.astro";
+import View from "../../components/views/share.tsx";
+import { PETS, getPet } from "../../lib/sample-data";
+export function getStaticPaths() {
+  return PETS.map((p) => ({ params: { petId: p.id } }));
+}
+const { petId } = Astro.params;
+const pet = getPet(petId!)!;
+---
+<Layout title={`${pet.name}'s ranking card — TopPet.lol`} description="Download and share a personalized ranking card." ogTitle="My pet's TopPet.lol ranking card" ogDescription="Download and share a personalized ranking card.">
+  <View client:load petId={pet.id} />
+</Layout>

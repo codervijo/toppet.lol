@@ -1,0 +1,14 @@
+---
+// Ported from genai/src/routes/pet.$petId.tsx
+import Layout from "../../layouts/Layout.astro";
+import View from "../../components/views/pet.tsx";
+import { PETS, getPet } from "../../lib/sample-data";
+export function getStaticPaths() {
+  return PETS.map((p) => ({ params: { petId: p.id } }));
+}
+const { petId } = Astro.params;
+const pet = getPet(petId!)!;
+---
+<Layout title={`Vote for ${pet.name} — TopPet.lol`} description={`Help ${pet.name} win the world's cutest pet contest.`} ogTitle={`Help ${pet.name} win on TopPet.lol`} ogDescription={pet.bio} ogType="profile">
+  <View client:load petId={pet.id} />
+</Layout>

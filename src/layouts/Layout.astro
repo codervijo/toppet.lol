@@ -1,0 +1,52 @@
+---
+// Shared <head> chrome, ported from genai/src/routes/__root.tsx head().
+// Pages pass per-route meta as props (from each route's head()). A page that
+// needs full control of its SEO tags (index.astro — checked by seo.test.js)
+// omits `title` and fills the "seo" slot instead.
+import Analytics from "../components/Analytics.astro";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: string;
+  noindex?: boolean;
+}
+const { title, description, ogTitle, ogDescription, ogType = "website", noindex = false } = Astro.props;
+const site = "https://toppet.lol";
+// trailingSlash: 'always' — Astro.url.pathname already ends in "/" (CHECK_161).
+const canonical = `${site}${Astro.url.pathname}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {title && (
+      <>
+        <title>{title}</title>
+        {description && <meta name="description" content={description} />}
+        {!noindex && <link rel="canonical" href={canonical} />}
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta property="og:type" content={ogType} />
+        <meta property="og:title" content={ogTitle ?? title} />
+        {(ogDescription ?? description) && <meta property="og:description" content={ogDescription ?? description} />}
+        <meta property="og:url" content={canonical} />
+        <meta property="og:site_name" content="toppet.lol" />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
+    {noindex && <meta name="robots" content="noindex" />}
+    <slot name="seo" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" />
+    <Analytics />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

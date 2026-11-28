@@ -1,0 +1,8 @@
+---
+// Ported from genai/src/routes/hall-of-fame.tsx
+import Layout from "../layouts/Layout.astro";
+import View from "../components/views/hall-of-fame.tsx";
+---
+<Layout title="Hall of Fame — TopPet.lol" description="Every champion ever crowned on TopPet.lol." ogTitle="TopPet.lol Hall of Fame" ogDescription="Every champion ever crowned.">
+  <View client:load />
+</Layout>
