@@ -1,6 +1,6 @@
 ---
 project: toppet.lol
-prd_version: 1
+prd_version: 2
 project_version: v0.A
 status: planned
 owner: Vijo
@@ -37,6 +37,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 |---|---|---|
 | v0 | scaffold | local builds, CF wrangler.jsonc + public/_headers in place, repo initialized |
 | v1 | <fill in: first real shipped capability> | <fill in: what users get> |
+| v5 | bidding (paid boosts), not before v5 | <fill in: what users get> |
 
 ## 5. Phases
 
@@ -45,6 +46,146 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | **v0.A** | scaffolded | `portfolio new bootstrap` ran; standard files written; git initialized | ✅ |
 | **v1.A** | <fill in> | <fill in> | planned |
 
-## 6. Open questions
+## 6. SEO strategy (secondary channel)
+
+**Posture.** Social virality is the primary acquisition channel; SEO is
+secondary. This section sets URL/indexing architecture so organic search
+compounds on top of the competition data we already generate. It does
+**not** expand V1 scope: V1 only has to obey the URL and indexing rules in
+*URL & indexing architecture* for the routes it already ships (`/`, `/leaderboard/`,
+`/hall-of-fame/`, `/pet/<id>/`, `/share/<id>/`, `/support/<id>/`). Every
+other item here is **unslotted** until the operator places it in § 5. No
+bidding or payments in v1–v4 (bidding is v5 at the earliest). SEO surfaces rank by votes only, and paid
+boosts never change what gets indexed or how it ranks.
+
+**Principle.** Index pages only when they carry authentic user-generated
+content (real pets, photos, captions written by owners) or original competition data
+(votes, ranks, champions). No templated pages without data behind them.
+
+### Target keywords → one owning page each
+
+Source: operator's Ahrefs research, 2026-11-28 (US monthly search volume / KD).
+One primary URL per cluster, so pages don't compete with each other.
+
+| Keyword | SV | KD | Owning page | Notes |
+|---|---|---|---|---|
+| world's cutest dog | 900 | 0 | `/leaderboard/dogs/` | H1 "World's Cutest Dog: live leaderboard" |
+| pet of the week | 600 | 1 | `/pet-of-the-week/` | current champion + archive links |
+| world's cutest cat | 400 | 0 | `/leaderboard/cats/` | mirror of dogs |
+| pet photo contest | 250 | 8 | `/contests/` | hub of open + past contests |
+| cutest dog contest | 150 | 6 | `/contests/` (dog section), or `/contests/dogs/` once there are dog-only rounds | don't create until a dog-only round exists |
+| pet of the day | 150 | 0 | `/pet-of-the-day/` | current champion |
+| cutest pet contest | 100 | 0 | `/contests/` | secondary keyword on hub |
+| cat photo contest | 100 | 3 | `/contests/` (cat section), or `/contests/cats/` once there are cat-only rounds | as above |
+
+### URL & indexing architecture
+
+| Surface | URL pattern | Index? | Structured data |
+|---|---|---|---|
+| Pet profile | `/pet/<name>-<shortid>/` (readable slug; id stays stable on rename, old slug 301s) | yes, if it passes the *Index quality gate* | `ImageObject` (creator = owner display name), `BreadcrumbList` |
+| Share / support pages | `/share/<id>/`, `/support/<id>/` | **noindex**, `canonical` → pet profile | — |
+| Species leaderboard | `/leaderboard/dogs/`, `/leaderboard/cats/`, … | yes | `ItemList` of ranked profiles, `BreadcrumbList` |
+| Breed leaderboard | `/leaderboard/dogs/<breed>/` | only once it reaches ‹FILL: min entries› pets; noindex below that | `ItemList` |
+| Pet of the day | `/pet-of-the-day/` (current) + `/pet-of-the-day/<yyyy-mm-dd>/` | current: yes. Daily archives: noindex, rolled into the monthly page | `ItemList` |
+| Pet of the week | `/pet-of-the-week/` + `/pet-of-the-week/<yyyy>-w<ww>/` | yes | `ItemList` |
+| Pet of the month | `/pet-of-the-month/` + `/pet-of-the-month/<yyyy-mm>/` | yes (also lists that month's daily winners) | `ItemList` |
+| Contests hub | `/contests/` | yes | `ItemList` of contests |
+| Seasonal contest | `/contests/<season>-<year>/` (e.g. `christmas-2026`, from `src/lib/season.ts`) | yes; stays live after close as a permanent results page | `Event` (online), `ItemList` of finalists |
+| Hall of fame | `/hall-of-fame/` | yes | `ItemList` |
+
+Cross-cutting rules:
+- **Canonical URLs.** Every indexable page self-canonicals with a trailing slash
+  (already enforced by `astro.config.mjs` + CHECK_161). Query params
+  (`?ref=`, `?name=`, sort/filter) never change the canonical.
+- **Dynamic OG images.** One per pet profile, champion and contest page (pet photo,
+  rank, contest badge). These serve social sharing first and also show up as
+  search result thumbnails. URL is versioned by content hash so social
+  scrapers refresh when the rank changes.
+- **Automated sitemaps.** A sitemap index split by type (static, pets,
+  leaderboards, champions, contests). Only indexable URLs go in. `lastmod`
+  comes from the actual data change (new vote total, new champion), never the
+  build time.
+- **No `AggregateRating`/`Review` markup for votes.** Votes are popularity
+  counts, not reviews. Marking them up as ratings breaks Google's
+  structured-data guidelines.
+- **Internal linking.** Profile → its species/breed board, contests it
+  entered, and any champion titles it won. Champion and contest pages link
+  back to profiles. This web of links is what keeps profiles crawlable.
+
+### Rendering dependency (load-bearing)
+
+The site is currently `output: 'static'` with `getStaticPaths()` over
+`sample-data.ts`. Indexable user-generated pages need real HTML for each pet
+and board. They can be served at request time (SSR on Workers) or rebuilt
+when data changes. Either way this depends on the backend that V1 needs
+anyway. It's an open question below, not a decision made here.
+
+### Index quality gate (anti-thin)
+
+A pet profile is indexable only when **all** hold:
+- at least one owner-uploaded photo that passes moderation
+- an owner-written name and caption/bio of at least ‹FILL: min chars›
+- at least ‹FILL: min votes› real votes, or entry in at least one contest
+- owner has not opted out of search indexing (owner-level setting; default ‹FILL: on/off›)
+
+Pages that fail the gate still render, with `noindex,follow`. Empty or
+near-empty breed boards and daily archives are noindex. No owner real names or
+locations go on indexable pages without explicit consent.
+
+### Future programmatic SEO (documented only; do not build yet)
+
+| Opportunity | Allowed only if built on | Gate |
+|---|---|---|
+| Cutest pets by breed | real breed leaderboards | it *is* the breed board; no separate templated page |
+| Popular pet names by breed / country | TopPet's own registration data | minimum sample size per page ‹FILL›; show the count and the date range |
+| Pet name meanings & popularity | name meanings + our popularity data + real TopPet pets with that name | must carry original data; a page that is only a meaning is not allowed |
+| Pet name generator | a tool page (interactive), seeded by real popular names | one tool page, not one page per output |
+
+**KingPet.com: findings (2026-11-28).** Source: DataForSEO Labs via
+Treg, Google US, `kingpet.com` including subdomains. These are modelled
+estimates, not KingPet's analytics. Treg call ids `1b84ee52…`, `0deb37ac…`,
+`22d65307…`, `23b0c972…`.
+
+| Metric | Dec 2024 (peak) | Nov 2026 | Change |
+|---|---|---|---|
+| Ranked keywords | 110,778 | 13,013 | −88% |
+| Estimated monthly organic visits | ~37,100 | ~9,100 | −75% |
+| Keywords ranking 21–100 | 91,108 | 8,609 | −91% |
+| Keywords in top 10 | 5,291 | 1,703 | −68% |
+| Keywords in top 3 | 770 | 357 | −54% |
+
+- **When it fell:** ranked keywords dropped from 104,155 (Jan 2025) to 28,942
+  (Apr 2025) and kept sliding through Nov 2026. The data doesn't show the
+  cause. Whether a Google update lines up with it was not checked.
+- **What fell:** mostly the long tail (positions 21–100). That pattern fits
+  Google dropping many low-value pages, but this data can't prove it.
+- **Where its traffic is now:** 2,860 pages still rank. 2,453 of them (86%) are
+  `/name/<letter>/<name>` pages, yet the top 25 by traffic are the homepage and
+  mostly `/breeds/` pages (281 pages). Even the best-performing name pages get
+  little traffic each.
+- **Takeaway for TopPet:** don't copy the one-page-per-name template. Breed
+  pages with real content held up better than name pages. That supports
+  building *Cutest pets by breed* on real leaderboards, and keeping name
+  pages gated on original TopPet data.
+- **Not yet pulled:** what happened to the name pages alone over time (would
+  need page-level history), and whether the decline lines up with a dated
+  Google update.
+
+### Measurement
+
+Track in `docs/growth.md`: Search Console impressions/clicks per
+owning page in *Target keywords*, indexed-page count vs sitemap count (gap = quality-gate or
+crawl issue), and organic-landing → vote/registration conversion. Organic
+traffic is never traded for viral-loop features.
+
+## 7. Open questions
 
 - *(append-only log; mark answered with date but never delete)*
+- 2026-11-28 — Where do the § 6 SEO workstreams slot in § 5? (V1 currently
+  only has to obey the *URL & indexing architecture* rules on its existing routes.)
+- 2026-11-28 — Rendering model for user-generated pages: SSR on Workers or
+  rebuild on data change? (*Rendering dependency*)
+- 2026-11-28 — Quality-gate thresholds and the breed-board
+  minimum (‹FILL› markers).
+- 2026-11-28 — KingPet first pass done (see *Future programmatic SEO*);
+  name-page history and update-timing check still open.

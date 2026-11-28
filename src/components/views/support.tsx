@@ -1,62 +1,35 @@
-import { href, useSearchParam } from "../../lib/links";
+import { href } from "../../lib/links";
 import { Root } from "../toppet/root";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Confetti, RankBadge, SampleTag } from "../toppet/bits";
-import { PopLink, popClass } from "../toppet/pop-button";
+import { PopLink } from "../toppet/pop-button";
 import { ShareButtons } from "../toppet/share-buttons";
-import { bidRank, fmt, getPet, popRank, usd } from "../../lib/sample-data";
+import { fmt, getPet, popRank } from "../../lib/sample-data";
 import { cn } from "../../lib/utils";
 
 
-const AMOUNTS = [5, 10, 25, 50, 100];
-
 function Support({ petId }: { petId: string }) {
   const pet = getPet(petId)!; // getStaticPaths only emits known ids
-  const mode: "vote" | "bid" = useSearchParam("mode", "vote") === "bid" ? "bid" : "vote";
   const [voted, setVoted] = useState(false);
-  const [amount, setAmount] = useState(25);
-  const [bidDone, setBidDone] = useState(false);
   const votes = pet.votes + (voted ? 1 : 0);
-  const done = voted || bidDone;
+  const done = voted;
 
   return (
     <div className="mx-auto max-w-md px-4 py-6">
       <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3">
         <img src={pet.image} alt={pet.name} className="h-16 w-16 rounded-2xl border-2 border-foreground object-cover" />
-        <div className="min-w-0"><div className="truncate font-display text-2xl font-black">{pet.name}</div><div className="text-sm text-muted-foreground">{fmt(votes)} votes · {usd(pet.bidTotal + (bidDone ? amount : 0))}</div></div>
-        <RankBadge rank={mode === "vote" ? popRank(pet.id) : bidRank(pet.id)} />
+        <div className="min-w-0"><div className="truncate font-display text-2xl font-black">{pet.name}</div><div className="text-sm text-muted-foreground">{fmt(votes)} votes</div></div>
+        <RankBadge rank={popRank(pet.id)} />
       </div>
 
-      <div className="mt-5 grid grid-cols-2 rounded-2xl border-2 border-foreground bg-card p-1">
-        <a href={href.support(pet.id, "vote")} className={cn("rounded-xl py-2 text-center font-display font-extrabold", mode === "vote" ? "bg-primary text-primary-foreground" : "")}>❤️ Free vote</a>
-        <a href={href.support(pet.id, "bid")} className={cn("rounded-xl py-2 text-center font-display font-extrabold", mode === "bid" ? "bg-gold-grad text-gold-foreground" : "")}>💰 Bid</a>
+      <div className="mt-6 text-center">
+        <p className="text-muted-foreground">1 free vote every 24h. Counts toward the <b>Popularity</b> crown.</p>
+        <button disabled={voted} onClick={() => { setVoted(true); toast.success(`You voted for ${pet.name}! ❤️`); }} className={cn("animate-pop mx-auto mt-6 flex h-48 w-48 flex-col items-center justify-center rounded-full border-4 border-foreground font-display text-3xl font-black shadow-pop transition-transform active:scale-95", voted ? "bg-secondary text-secondary-foreground" : "bg-primary text-primary-foreground hover:scale-105")}>
+          <span className="text-6xl">{voted ? "✅" : "❤️"}</span>{voted ? "Voted!" : "VOTE"}
+        </button>
+        {!voted && <p className="mt-4 text-xs text-muted-foreground">No sign-up needed for your first vote (prototype)</p>}
       </div>
-
-      {mode === "vote" ? (
-        <div className="mt-6 text-center">
-          <p className="text-muted-foreground">1 free vote every 24h. Counts toward the <b>Popularity</b> crown.</p>
-          <button disabled={voted} onClick={() => { setVoted(true); toast.success(`You voted for ${pet.name}! ❤️`); }} className={cn("animate-pop mx-auto mt-6 flex h-48 w-48 flex-col items-center justify-center rounded-full border-4 border-foreground font-display text-3xl font-black shadow-pop transition-transform active:scale-95", voted ? "bg-secondary text-secondary-foreground" : "bg-primary text-primary-foreground hover:scale-105")}>
-            <span className="text-6xl">{voted ? "✅" : "❤️"}</span>{voted ? "Voted!" : "VOTE"}
-          </button>
-          {!voted && <p className="mt-4 text-xs text-muted-foreground">No sign-up needed for your first vote (prototype)</p>}
-        </div>
-      ) : (
-        <div className="mt-6">
-          <p className="text-center text-muted-foreground">Bids count toward the <b>Top Bids</b> crown — a separate leaderboard. Popularity stays free.</p>
-          <div className="mt-5 grid grid-cols-5 gap-2">
-            {AMOUNTS.map((a) => (
-              <button key={a} onClick={() => setAmount(a)} className={cn("rounded-2xl border-2 border-foreground py-3 font-display font-black", amount === a ? "bg-gold-grad text-gold-foreground shadow-pop" : "bg-card")}>${a}</button>
-            ))}
-          </div>
-          <div className="mt-5 rounded-2xl border-2 border-foreground bg-card p-4 text-sm">
-            <div className="flex justify-between"><span>Current #1 bid total</span><b>{usd(3260)}</b></div>
-            <div className="mt-1 flex justify-between"><span>{pet.name} after your bid</span><b className="text-primary">{usd(pet.bidTotal + amount)}</b></div>
-          </div>
-          <button disabled={bidDone} onClick={() => { setBidDone(true); toast.success(`${usd(amount)} bid placed (prototype — no payment taken)`); }} className={popClass("gold", "mt-5 w-full py-4 text-lg")}>{bidDone ? "✅ Bid placed!" : `Place ${usd(amount)} bid`}</button>
-          <p className="mt-2 text-center text-xs text-muted-foreground">Payments are not connected in this prototype.</p>
-        </div>
-      )}
 
       {done && (
         <div className="animate-pop mt-8 rounded-3xl border-2 border-foreground bg-card p-4 shadow-pop">

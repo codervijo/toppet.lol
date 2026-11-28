@@ -4,7 +4,7 @@
 
 *one paragraph: what this site is, what it does*
 
-TopPet.lol is a social-first viral pet competition platform where owners showcase their pets, compete for popularity, collect votes and challenge other pet owners. The platform leverages emotional attachment, pride, friendly rivalry and social sharing. V1–V3 focus exclusively on engagement and organic growth, with paid bidding considered only after meaningful traction. TopPet also serves as a viral growth experiment for the LaMill brand.
+TopPet.lol is a social-first viral pet competition platform where owners showcase their pets, compete for popularity, collect votes and challenge other pet owners. The platform leverages emotional attachment, pride, friendly rivalry and social sharing. V1–V4 focus exclusively on engagement and organic growth; paid bidding comes after v4. TopPet also serves as a viral growth experiment for the LaMill brand.
 
 ## Audience
 

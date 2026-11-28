@@ -16,7 +16,7 @@ function Referrals() {
       <div className="flex items-center justify-between gap-2"><h1 className="font-display text-4xl font-black">My squad 🐾</h1><SampleTag /></div>
 
       <div className="mt-5 grid grid-cols-3 gap-2">
-        {[["Friends joined", String(count)], ["Bonus votes", "+150"], ["Bid credit", "$0"]].map(([k, v]) => (
+        {[["Friends joined", String(count)], ["Bonus votes", "+150"], ["Ribbons", "0"]].map(([k, v]) => (
           <div key={k} className="rounded-2xl border-2 border-foreground bg-card p-3 text-center shadow-pop">
             <div className="font-display text-3xl font-black">{v}</div>
             <div className="text-[11px] font-bold text-muted-foreground">{k}</div>

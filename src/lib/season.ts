@@ -19,7 +19,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     emoji: "🎄",
     decor: ["❄️", "🎁", "⭐", "🎄", "🔔"],
     endsAt: "2026-12-25T00:00:00Z",
-    prize: "$5,000 + the Golden Stocking",
+    prize: "the Golden Stocking",
   },
   valentine: {
     id: "valentine",
@@ -28,7 +28,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     emoji: "💘",
     decor: ["💖", "🌹", "💌", "💘", "✨"],
     endsAt: "2027-02-14T00:00:00Z",
-    prize: "$3,000 + the Heart Crown",
+    prize: "the Heart Crown",
   },
   summer: {
     id: "summer",
@@ -37,7 +37,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     emoji: "🌴",
     decor: ["☀️", "🌴", "🍉", "🏖️", "😎"],
     endsAt: "2027-07-31T00:00:00Z",
-    prize: "$4,000 + the Sun Crown",
+    prize: "the Sun Crown",
   },
 };
 

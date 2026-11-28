@@ -3,7 +3,7 @@ import { Root } from "../toppet/root";
 import { Crown, RankBadge, SampleTag } from "../toppet/bits";
 import { PopLink } from "../toppet/pop-button";
 import { ShareButtons } from "../toppet/share-buttons";
-import { bidRank, byVotes, fmt, getPet, popRank, usd } from "../../lib/sample-data";
+import { byVotes, fmt, getPet, popRank } from "../../lib/sample-data";
 
 
 function PetPage({ petId }: { petId: string }) {
@@ -23,8 +23,8 @@ function PetPage({ petId }: { petId: string }) {
         <div className="text-sm font-bold text-muted-foreground">{pet.breed} · {pet.city} · by {pet.owner}</div>
         <h1 className="font-display text-6xl font-black leading-none">{pet.name}</h1>
         <p className="mt-2 text-lg">{pet.bio}</p>
-        <div className="mt-5 grid grid-cols-3 gap-2">
-          {[["❤️ Votes", fmt(pet.votes)], ["💰 Bids", usd(pet.bidTotal)], ["🔥 Today", `+${fmt(pet.votesToday)}`]].map(([k, v]) => (
+        <div className="mt-5 grid grid-cols-2 gap-2">
+          {[["❤️ Votes", fmt(pet.votes)], ["🔥 Today", `+${fmt(pet.votesToday)}`]].map(([k, v]) => (
             <div key={k} className="rounded-2xl border-2 border-foreground bg-card p-3 text-center shadow-pop">
               <div className="font-display text-xl font-black tabular-nums">{v}</div>
               <div className="text-[11px] font-bold text-muted-foreground">{k}</div>
@@ -33,15 +33,11 @@ function PetPage({ petId }: { petId: string }) {
         </div>
         <div className="mt-3 flex gap-2 text-sm font-bold">
           <span className="rounded-full bg-muted px-3 py-1">Popularity #{rank}</span>
-          <span className="rounded-full bg-muted px-3 py-1">Top Bids #{bidRank(pet.id)}</span>
         </div>
         {ahead && <div className="mt-4 rounded-2xl border-2 border-dashed border-primary bg-primary/10 p-3 text-sm font-bold">Only <span className="text-primary">{fmt(gap)} votes</span> behind {ahead.name} for #{rank - 1}! 😱</div>}
         <div className="mt-5 grid gap-3">
-          <PopLink href={href.support(pet.id, "vote")} variant="primary" className="py-4 text-lg">❤️ Help {pet.name} win — vote free</PopLink>
-          <div className="grid grid-cols-2 gap-3">
-            <PopLink href={href.support(pet.id, "bid")} variant="gold">💰 Boost bid</PopLink>
-            <PopLink href={href.invite()} variant="light">🥊 Challenge</PopLink>
-          </div>
+          <PopLink href={href.support(pet.id)} variant="primary" className="py-4 text-lg">❤️ Help {pet.name} win — vote free</PopLink>
+          <PopLink href={href.invite()} variant="light">🥊 Challenge</PopLink>
         </div>
         <div className="mt-8 rounded-3xl border-2 border-foreground bg-card p-4 shadow-pop">
           <div className="mb-3 flex items-center justify-between"><h2 className="font-display text-xl font-black">Share to get votes</h2><a href={href.share(pet.id)} className="text-sm font-bold text-primary">Make a card →</a></div>

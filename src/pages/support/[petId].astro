@@ -1,5 +1,5 @@
 ---
-// Ported from genai/src/routes/support.$petId.tsx. ?mode=vote|bid is read client-side.
+// Ported from genai/src/routes/support.$petId.tsx. Vote-only.
 import Layout from "../../layouts/Layout.astro";
 import View from "../../components/views/support.tsx";
 import { PETS, getPet } from "../../lib/sample-data";
@@ -9,6 +9,6 @@ export function getStaticPaths() {
 const { petId } = Astro.params;
 const pet = getPet(petId!)!;
 ---
-<Layout title={`Support ${pet.name} — TopPet.lol`} description="Vote free or boost with a bid." ogTitle="Support a pet on TopPet.lol" ogDescription="Vote free or boost with a bid.">
+<Layout title={`Support ${pet.name} — TopPet.lol`} description="Vote free for your favorite pet." ogTitle="Support a pet on TopPet.lol" ogDescription="Vote free for your favorite pet.">
   <View client:load petId={pet.id} />
 </Layout>

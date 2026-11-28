@@ -5,7 +5,7 @@ import { Countdown, Crown, Confetti, SampleTag } from "../toppet/bits";
 import { Leaderboards } from "../toppet/leaderboards";
 import { PopLink } from "../toppet/pop-button";
 import { useSeason } from "../toppet/season-context";
-import { ACTIVITY, byVotes, fmt, getPet, usd } from "../../lib/sample-data";
+import { ACTIVITY, byVotes, fmt, getPet } from "../../lib/sample-data";
 
 
 function Index() {
@@ -56,9 +56,8 @@ function Index() {
 
       <div className="mx-auto max-w-5xl px-4">
         {/* Quick CTAs */}
-        <section className="mt-12 grid gap-3 sm:grid-cols-3">
-          <PopLink href={href.support(champ.id, "vote")} variant="primary" className="py-4">❤️ Vote free</PopLink>
-          <PopLink href={href.support(byVotes[1]!.id, "bid")} variant="gold" className="py-4">💰 Boost with a bid</PopLink>
+        <section className="mt-12 grid gap-3 sm:grid-cols-2">
+          <PopLink href={href.support(champ.id)} variant="primary" className="py-4">❤️ Vote free</PopLink>
           <button onClick={() => setCelebrate(true)} className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-foreground bg-secondary px-5 py-4 font-display font-extrabold text-secondary-foreground shadow-pop">🎉 Preview new-champion moment</button>
         </section>
 
@@ -85,7 +84,7 @@ function Index() {
                     <img src={pet.image} alt="" loading="lazy" className="h-10 w-10 rounded-full border-2 border-foreground object-cover" />
                     <div className="min-w-0 text-sm">
                       <b>{a.who}</b>{" "}
-                      {a.kind === "bid" ? <>bid <b className="text-gold-deep">{usd(a.amount ?? 0)}</b> on</> : a.kind === "vote" ? <>voted for</> : <>entered</>}{" "}
+                      {a.kind === "vote" ? <>voted for</> : <>entered</>}{" "}
                       <b>{pet.name}</b>
                     </div>
                     <span className="text-xs text-muted-foreground">{a.ago}</span>

@@ -11,7 +11,7 @@ export const href = {
   invite: (name?: string) => (name ? `/invite/?name=${encodeURIComponent(name)}` : "/invite/"),
   pet: (id: string) => `/pet/${id}/`,
   share: (id: string) => `/share/${id}/`,
-  support: (id: string, mode: "vote" | "bid" = "vote") => `/support/${id}/?mode=${mode}`,
+  support: (id: string) => `/support/${id}/`,
 };
 
 // Reads a query param after hydration (static HTML renders `fallback`).

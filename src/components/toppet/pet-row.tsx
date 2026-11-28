@@ -1,9 +1,9 @@
 import type { Pet } from "../../lib/sample-data";
-import { fmt, usd } from "../../lib/sample-data";
+import { fmt } from "../../lib/sample-data";
 import { href } from "../../lib/links";
 import { RankBadge } from "./bits";
 
-export function PetRow({ pet, rank, metric }: { pet: Pet; rank: number; metric: "votes" | "bids" }) {
+export function PetRow({ pet, rank }: { pet: Pet; rank: number }) {
   return (
     <a href={href.pet(pet.id)} className="grid grid-cols-[auto_auto_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border-2 border-foreground bg-card p-2 pr-4 shadow-pop transition-transform hover:-translate-y-0.5">
       <RankBadge rank={rank} />
@@ -13,8 +13,8 @@ export function PetRow({ pet, rank, metric }: { pet: Pet; rank: number; metric: 
         <div className="truncate text-xs text-muted-foreground">{pet.breed} · {pet.city}</div>
       </div>
       <div className="text-right">
-        <div className="font-display text-lg font-black tabular-nums">{metric === "votes" ? fmt(pet.votes) : usd(pet.bidTotal)}</div>
-        <div className="text-[10px] font-bold uppercase text-muted-foreground">{metric === "votes" ? "votes" : "bid total"}</div>
+        <div className="font-display text-lg font-black tabular-nums">{fmt(pet.votes)}</div>
+        <div className="text-[10px] font-bold uppercase text-muted-foreground">votes</div>
       </div>
     </a>
   );

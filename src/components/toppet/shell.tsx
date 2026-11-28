@@ -24,7 +24,7 @@ export function Shell({ children, currentPath }: { children: ReactNode; currentP
         <div className="animate-ticker flex w-max gap-8 whitespace-nowrap text-xs font-bold">
           {Array.from({ length: 2 }).map((_, k) => (
             <span key={k} className="flex gap-8">
-              {season.decor.map((d, i) => <span key={i}>{d} {season.title} · Prize: {season.prize}</span>)}
+              {season.decor.map((d, i) => <span key={i}>{d} {season.title} · Trophy: {season.prize}</span>)}
             </span>
           ))}
         </div>

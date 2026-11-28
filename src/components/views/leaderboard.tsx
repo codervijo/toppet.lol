@@ -10,7 +10,7 @@ function Board() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
       <div className="flex items-center justify-between gap-2"><h1 className="font-display text-4xl font-black">Rankings 🏆</h1><SampleTag /></div>
-      <p className="mt-1 text-muted-foreground">Two races, two crowns. Free votes decide Popularity; bids decide Top Bids.</p>
+      <p className="mt-1 text-muted-foreground">Free votes decide the crown. Rally your friends to climb.</p>
       <div className="my-6"><Countdown to={season.endsAt} compact /></div>
       <Leaderboards limit={20} />
     </div>
