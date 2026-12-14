@@ -11,20 +11,45 @@ last_updated: 2026-11-28
 
 ## 1. Problem
 
-<1-2 sentence problem statement — fill in: what user-facing problem
-does this site solve? Who has it? Why does it matter?>
+Pet owners already photograph and share their pets on Facebook and
+Instagram, but there is no lightweight, social place to turn that pride
+into recognition: compete for popularity, collect votes and challenge
+other owners. TopPet gives them that, and every contestant has a reason
+to recruit friends to vote. (From `AI_AGENTS.md` Summary + ICP.)
 
 ## 2. Users
 
-<who uses this — target user, what they care about, rough audience size>
+- **Audience:** pet owners, animal lovers, pet influencers and Facebook
+  and Instagram pet communities worldwide.
+- **Ideal customer:** socially active pet owners who regularly photograph
+  their pets, share them on Facebook or Instagram, take part in pet
+  communities and enjoy recognition, especially owners who will actively
+  recruit friends, family and fellow pet owners to support their pets.
+- **What they care about:** emotional attachment, pride, friendly rivalry,
+  social sharing.
+- **Rough audience size:** ‹FILL›
+- (From `AI_AGENTS.md` Audience + ICP + Summary.)
 
 ## 3. Goals & non-goals
 
 **Goals:**
-- <fill in>
+- Self-sustaining viral growth through user-driven recruitment and social
+  sharing (K-factor > 1, per `docs/growth.md`).
+- Establish LaMill's reputation for creating viral consumer products
+  before introducing monetization.
+- Public, shareable pet profiles, leaderboards, share cards, competition
+  results and seasonal contests, distributed on Facebook and Instagram.
 
 **Non-goals:**
-- <fill in>
+- Bidding, payments or any monetization in v1–v4 (bidding is v5 at the
+  earliest).
+- Cash or dollar-value prizes, or anything implying them; trophies and
+  in-app recognition only.
+- SEO as the primary channel; it is secondary to social virality (§ 6).
+- Thin or templated programmatic pages without original TopPet data.
+- Email or other non-social login in v1 (Facebook + Instagram only).
+- (Goals from `AI_AGENTS.md` Goals + Content strategy; non-goals from
+  decisions recorded in this PRD.)
 
 ## 4. Versions
 
