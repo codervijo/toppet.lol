@@ -45,16 +45,19 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 |---|---|---|---|
 | **v0.A** | scaffolded | `portfolio new bootstrap` ran; standard files written; git initialized | ✅ |
 | **v1.A** | <fill in> | <fill in> | planned |
+| **v1.B** | <fill in: current v1 scope> | <fill in> | planned |
+| **v1.C** | SEO contest pages | Pages for the *Target keywords* table: `/contests/` hub (dog + cat sections), `/pet-of-the-week/`, `/pet-of-the-day/`, `/leaderboard/dogs/`, `/leaderboard/cats/`; homepage title aimed at "free cutest pet contest"; get `/leaderboard/` + `/hall-of-fame/` indexed. Built on real contest data (needs *Rendering dependency* resolved). Acceptance: pages indexed in GSC; impressions from the contest keyword cluster, not brand-confusion queries | planned |
 
 ## 6. SEO strategy (secondary channel)
 
 **Posture.** Social virality is the primary acquisition channel; SEO is
 secondary. This section sets URL/indexing architecture so organic search
-compounds on top of the competition data we already generate. It does
-**not** expand V1 scope: V1 only has to obey the URL and indexing rules in
-*URL & indexing architecture* for the routes it already ships (`/`, `/leaderboard/`,
-`/hall-of-fame/`, `/pet/<id>/`, `/share/<id>/`, `/support/<id>/`). Every
-other item here is **unslotted** until the operator places it in § 5. No
+compounds on top of the competition data we already generate. The routes v1 already
+ships (`/`, `/leaderboard/`, `/hall-of-fame/`, `/pet/<id>/`, `/share/<id>/`,
+`/support/<id>/`) must obey *URL & indexing architecture*. The contest
+keyword pages are **v1.C**, after the current v1 scope (placed 2026-12-14).
+Everything else here (breed boards, champion archives, seasonal pages,
+*Future programmatic SEO*) is **unslotted** until the operator places it in § 5. No
 bidding or payments in v1–v4 (bidding is v5 at the earliest). SEO surfaces rank by votes only, and paid
 boosts never change what gets indexed or how it ranks.
 
@@ -64,19 +67,29 @@ content (real pets, photos, captions written by owners) or original competition 
 
 ### Target keywords → one owning page each
 
-Source: operator's Ahrefs research, 2026-11-28 (US monthly search volume / KD).
+Sources: operator's Ahrefs research, 2026-11-28 (SV/KD), and SE Ranking via
+Treg, 2026-12-14 (SV/KD, US monthly). The two tools disagree; both are shown.
 One primary URL per cluster, so pages don't compete with each other.
 
-| Keyword | SV | KD | Owning page | Notes |
-|---|---|---|---|---|
-| world's cutest dog | 900 | 0 | `/leaderboard/dogs/` | H1 "World's Cutest Dog: live leaderboard" |
-| pet of the week | 600 | 1 | `/pet-of-the-week/` | current champion + archive links |
-| world's cutest cat | 400 | 0 | `/leaderboard/cats/` | mirror of dogs |
-| pet photo contest | 250 | 8 | `/contests/` | hub of open + past contests |
-| cutest dog contest | 150 | 6 | `/contests/` (dog section), or `/contests/dogs/` once there are dog-only rounds | don't create until a dog-only round exists |
-| pet of the day | 150 | 0 | `/pet-of-the-day/` | current champion |
-| cutest pet contest | 100 | 0 | `/contests/` | secondary keyword on hub |
-| cat photo contest | 100 | 3 | `/contests/` (cat section), or `/contests/cats/` once there are cat-only rounds | as above |
+| Keyword | SV Ahrefs | SV SE Ranking | KD (Ahrefs / SER) | Owning page | Notes |
+|---|---|---|---|---|---|
+| pet photo contest | 250 | 480 | 8 / 22 | `/contests/` | hub of open + past contests |
+| dog photo contest | — | 480 | — / 18 | `/contests/` (dog section) | added 2026-12-14 |
+| pet of the week | 600 | 480 | 1 / 7 | `/pet-of-the-week/` | current champion + archive links |
+| pet contest(s) | — | 260 | — / 17–21 | `/contests/` | secondary keyword on hub |
+| cat photo contest | 100 | 260 | 3 / 10 | `/contests/` (cat section), or `/contests/cats/` once there are cat-only rounds | |
+| cutest dog contest | 150 | 210 | 6 / 15 | `/contests/` (dog section), or `/contests/dogs/` once there are dog-only rounds | don't create until a dog-only round exists |
+| cutest cat contest | — | 170 | — / 13 | `/contests/` (cat section) | added 2026-12-14 |
+| world's cutest cat | 400 | 150 | 0 / 0 | `/leaderboard/cats/` | |
+| cutest pet contest | 100 | 140 | 0 / 11 | `/contests/` + homepage title | |
+| pet of the day | 150 | 140 | 0 / 7 | `/pet-of-the-day/` | current champion |
+| world's cutest dog | 900 | 10 | 0 / 26 | `/leaderboard/dogs/` | SE Ranking shows a collapse from ~290–540 (H1 2026) to 10–50 since Aug 2026; deprioritized |
+
+**Brand-confusion note (2026-12-14).** The first 355 GSC impressions
+(Nov 29 – Dec 7) were ~97% "top pet(s)" / "toppet(s)" queries on the
+homepage, position ~6.8, 0 clicks. "top pet" rose 260 → 1,500/mo
+Jul–Dec 2026 with navigational intent for another destination. Not a
+target; don't optimize for it. Impressions went to 0 from Dec 8.
 
 ### URL & indexing architecture
 
@@ -183,6 +196,8 @@ traffic is never traded for viral-loop features.
 - *(append-only log; mark answered with date but never delete)*
 - 2026-11-28 — Where do the § 6 SEO workstreams slot in § 5? (V1 currently
   only has to obey the *URL & indexing architecture* rules on its existing routes.)
+  **Partly answered 2026-12-14:** contest keyword pages → v1.C. Breed boards,
+  champion archives, seasonal pages and programmatic SEO still unslotted.
 - 2026-11-28 — Rendering model for user-generated pages: SSR on Workers or
   rebuild on data change? (*Rendering dependency*)
 - 2026-11-28 — Quality-gate thresholds and the breed-board
