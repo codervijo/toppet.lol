@@ -36,7 +36,7 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | Version | Theme | Acceptance |
 |---|---|---|
 | v0 | scaffold | local builds, CF wrangler.jsonc + public/_headers in place, repo initialized |
-| v1 | <fill in: first real shipped capability> | <fill in: what users get> |
+| v1 | real viral loop: enter a pet, vote, share, recruit | owners register a real pet, friends vote free, share cards and referral links bring new voters and entrants; contest pages are indexable (v1.C) |
 | v5 | bidding (paid boosts), not before v5 | <fill in: what users get> |
 
 ## 5. Phases
@@ -44,8 +44,8 @@ Two-level versioning convention (canonical: `sites/portfolio/AI_AGENTS.md`):
 | Phase | Theme | Features | Status |
 |---|---|---|---|
 | **v0.A** | scaffolded | `portfolio new bootstrap` ran; standard files written; git initialized | ✅ |
-| **v1.A** | <fill in> | <fill in> | planned |
-| **v1.B** | <fill in: current v1 scope> | <fill in> | planned |
+| **v1.A** | decisions lock | Lock: backend + data store for pets/votes/referrals; auth: Facebook Login + Instagram login only, no email/other fallback for now (decided 2026-12-14); how each maps to one TopPet account; rendering model (SSR on Workers vs rebuild on data change); photo upload + moderation; vote integrity (1 vote/24h, anti-fraud); quality-gate thresholds (‹FILL› markers in § 6); labeling of AI-generated exhibition pets; viral KPIs (referral conversion, share rate, K-factor) and how they're measured | planned |
+| **v1.B** | real viral loop | Replace `sample-data.ts` with real data on the existing routes: register a pet (photo, name, bio); free voting; live leaderboard + hall of fame; per-pet share card with dynamic OG image; invite/referral links with non-monetary rewards (bonus votes, frames, spotlight, badges); seasonal contest with a trophy, no cash prize; clearly labeled exhibition pets to seed the board. Acceptance: a real owner can enter, recruit friends who vote, and see rank change; viral KPIs reported | planned |
 | **v1.C** | SEO contest pages | Pages for the *Target keywords* table: `/contests/` hub (dog + cat sections), `/pet-of-the-week/`, `/pet-of-the-day/`, `/leaderboard/dogs/`, `/leaderboard/cats/`; homepage title aimed at "free cutest pet contest"; get `/leaderboard/` + `/hall-of-fame/` indexed. Built on real contest data (needs *Rendering dependency* resolved). Acceptance: pages indexed in GSC; impressions from the contest keyword cluster, not brand-confusion queries | planned |
 
 ## 6. SEO strategy (secondary channel)
